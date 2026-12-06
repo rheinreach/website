@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RheinReach – AI Advertising. The Next Level.</title>
+<link rel="icon" href="logo.png">
+<meta name="description" content="Full-service digital advertising for mid-market companies in the DACH region — powered by AI, delivered by experts.">
+<style>
+  :root {
+    --bg: #0b1020;
+    --bg-alt: #111833;
+    --card: #161f40;
+    --text: #eef1fb;
+    --muted: #a3acc8;
+    --accent: #5b8cff;
+    --accent-2: #8a5bff;
+    --border: rgba(255,255,255,.09);
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  a { color: inherit; text-decoration: none; }
+  .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  section { padding: 88px 0; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e8f0;
+    box-shadow: 0 2px 12px rgba(11,16,32,.06);
+  }
+  header .nav-links { color: #4a5578; }
+  header .nav-links a:hover { color: #0b5394; }
+  header .logo { color: #0b5394; }
+  header .logo span { color: #1597b8; }
+  header .brand { border-radius: 0; }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 80px; gap: 16px; }
+  .logo { font-weight: 800; font-size: 1.25rem; letter-spacing: -.02em; }
+  .logo span { color: var(--accent); }
+  .brand { display: block; background: #fff; border-radius: 12px; overflow: hidden; width: 104px; flex: none; }
+  .brand img { display: block; width: 100%; height: auto; }
+  .brand.lg { width: 140px; }
+  .brand.no-img { background: none; width: auto; overflow: visible; }
+  .nav-links { display: flex; gap: 28px; font-size: .95rem; color: var(--muted); }
+  .nav-links a:hover { color: var(--text); }
+  .nav-right { display: flex; align-items: center; gap: 14px; }
+
+  /* Language switcher */
+  .langsw { position: relative; }
+  .lang {
+    font: inherit; font-size: .85rem; cursor: pointer;
+    background: #fff; color: #4a5578; border: 1px solid #d9deea;
+    padding: 6px 12px; border-radius: 999px; display: flex; align-items: center; gap: 6px;
+  }
+  .lang:hover { border-color: #0b5394; color: #0b5394; }
+  .lang .caret { font-size: .65rem; opacity: .7; }
+  .langmenu {
+    position: absolute; right: 0; top: calc(100% + 8px); min-width: 150px; list-style: none;
+    background: #fff; border: 1px solid #e5e8f0; border-radius: 12px; padding: 6px;
+    box-shadow: 0 12px 30px rgba(11,16,32,.15);
+  }
+  .langmenu[hidden] { display: none; }
+  .langmenu button {
+    width: 100%; text-align: left; font: inherit; font-size: .9rem; cursor: pointer;
+    background: none; border: 0; color: #2a3354; padding: 9px 12px; border-radius: 8px;
+  }
+  .langmenu button:hover { background: #f0f4ff; }
+  .langmenu button[aria-current="true"] { font-weight: 700; color: #0b5394; }
+
+  .btn {
+    display: inline-block; padding: 12px 24px; border-radius: 999px; font-weight: 600; font-size: .95rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(91,140,255,.35); }
+  .btn.ghost { background: transparent; border: 1px solid var(--border); }
+  .btn.ghost:hover { box-shadow: none; border-color: var(--accent); }
+  .btn.small { padding: 9px 18px; font-size: .88rem; }
+
+  /* Hero */
+  .hero { text-align: center; padding: 120px 0 100px; background:
+    radial-gradient(ellipse at 50% 0%, rgba(91,140,255,.22), transparent 60%); }
+  .badge { display: inline-block; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--accent); border: 1px solid var(--border); padding: 6px 14px; border-radius: 999px; margin-bottom: 24px; }
+  h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); line-height: 1.05; letter-spacing: -.03em; font-weight: 800; }
+  h1 .grad { display: block; background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { max-width: 620px; margin: 24px auto 36px; color: var(--muted); font-size: 1.15rem; }
+  .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  /* Section headings */
+  .eyebrow { color: var(--accent); font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; }
+  h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -.02em; margin: 8px 0 12px; line-height: 1.15; }
+  .lead { color: var(--muted); max-width: 560px; }
+  .head { margin-bottom: 48px; }
+
+  /* Cards */
+  .grid { display: grid; gap: 20px; }
+  .grid.three { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; transition: transform .2s, border-color .2s; }
+  .card:hover { transform: translateY(-4px); border-color: rgba(91,140,255,.5); }
+  .card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+  .card p { color: var(--muted); font-size: .96rem; }
+  .icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 18px;
+    background: linear-gradient(135deg, rgba(91,140,255,.25), rgba(138,91,255,.25)); font-size: 1.3rem; }
+
+  /* Stats */
+  .stats { background: var(--bg-alt); padding: 64px 0; border-block: 1px solid var(--border); }
+  .stats .grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); text-align: center; }
+  .stat b { display: block; font-size: 2.8rem; font-weight: 800; letter-spacing: -.02em;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat span { color: var(--muted); font-size: .95rem; }
+
+  /* Process */
+  .steps { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+  .step { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--border);
+    padding: 12px 22px; border-radius: 999px; font-weight: 600; }
+  .step i { font-style: normal; color: var(--accent); font-size: .85rem; }
+
+  /* Testimonial */
+  .quote-wrap { background: var(--bg-alt); }
+  blockquote { max-width: 760px; margin: 0 auto; text-align: center; }
+  blockquote p { font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.4; font-weight: 500; letter-spacing: -.01em; }
+  .author { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 30px; text-align: left; }
+  .avatar { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+  .author small { display: block; color: var(--muted); }
+
+  /* CTA */
+  .cta { text-align: center; }
+  .cta-box { background: linear-gradient(135deg, rgba(91,140,255,.18), rgba(138,91,255,.18)); border: 1px solid var(--border);
+    border-radius: 28px; padding: 64px 24px; }
+  .cta-box p { color: var(--muted); max-width: 520px; margin: 0 auto 28px; }
+  .mail { display: block; margin-top: 20px; color: var(--muted); }
+  .mail:hover { color: var(--text); }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--border); padding: 56px 0 32px; }
+  .foot { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; }
+  .foot p { color: var(--muted); font-size: .92rem; max-width: 260px; margin-top: 10px; }
+  .foot h4 { font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 14px; }
+  .foot li { list-style: none; margin-bottom: 8px; font-size: .95rem; }
+  .foot li a:hover { color: var(--accent); }
+  .copy { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 40px; padding-top: 24px;
+    border-top: 1px solid var(--border); color: var(--muted); font-size: .85rem; }
+
+  @media (max-width: 760px) {
+    .nav-links { display: none; }
+    section { padding: 64px 0; }
+    .hero { padding: 80px 0 70px; }
+    .foot { grid-template-columns: 1fr 1fr; }
+    .foot > div:first-child { grid-column: 1 / -1; }
+    .btn.small { padding: 8px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="brand" aria-label="RheinReach">
+      <img src="logo.png" alt="RheinReach" onerror="this.parentNode.classList.add('no-img');this.parentNode.innerHTML='<span class=&quot;logo&quot;>Rhein<span>Reach</span></span>'">
+    </a>
+    <nav class="nav-links">
+      <a href="#services" data-i18n="nav_services">Services</a>
+      <a href="#results" data-i18n="nav_results">Results</a>
+      <a href="#about" data-i18n="nav_about">About</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <div class="langsw" id="langsw">
+        <button type="button" class="lang" id="langbtn" aria-haspopup="true" aria-expanded="false" aria-label="Language">
+          <span id="langcur">🇬🇧 EN</span><span class="caret">▾</span>
+        </button>
+        <ul class="langmenu" id="langmenu" hidden>
+          <li><button type="button" data-lang="en">🇬🇧 English</button></li>
+          <li><button type="button" data-lang="de">🇩🇪 Deutsch</button></li>
+          <li><button type="button" data-lang="tr">🇹🇷 Türkçe</button></li>
+        </ul>
+      </div>
+      <a href="#contact" class="btn small" data-i18n="get_started">Get Started</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <span class="badge" data-i18n="badge">DACH-Region</span>
+      <h1><span data-i18n="h1a">AI Advertising.</span><span class="grad" data-i18n="h1b">The Next Level.</span></h1>
+      <p data-i18n="hero_p">RheinReach is a full-service digital advertising agency based in Bonn, helping companies across Europe turn their advertising budgets into measurable growth. We combine artificial intelligence with experienced advertising specialists, so every campaign has the speed and precision of automation and the judgment of people who know your market. — powered by AI, delivered by experts.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn" data-i18n="get_started">Get Started</a>
+        <a href="#services" class="btn ghost" data-i18n="learn_more">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="head">
+        <div class="eyebrow" data-i18n="what_we_do">What we do</div>
+        <h2 data-i18n="services_h2">Everything from one source.</h2>
+        <p class="lead" data-i18n="services_lead">From strategy to analytics — we handle every phase of your digital advertising.</p>
+      </div>
+      <div class="grid three">
+        <article class="card">
+          <div class="icon">🧠</div>
+          <h3 data-i18n="s1_t">AI Strategy</h3>
+          <p data-i18n="s1_p">Data-driven advertising strategies that reach your target audience with precision. AI analyzes markets, competitors, and opportunities in real time.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🚀</div>
+          <h3 data-i18n="s2_t">Campaign Management</h3>
+          <p data-i18n="s2_p">Google, Meta, LinkedIn — we plan, launch, and continuously optimize your campaigns for maximum ROI.</p>
+        </article>
+        <article class="card">
+          <div class="icon">📊</div>
+          <h3 data-i18n="s3_t">Performance Analytics</h3>
+          <p data-i18n="s3_p">Transparent dashboards, clear KPIs, and monthly reports. You see exactly what your budget achieves.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats" id="results">
+    <div class="container">
+      <div class="grid">
+        <div class="stat"><b>340%+</b><span data-i18n="stat1">Avg. ROAS Increase</span></div>
+        <div class="stat"><b>50+</b><span data-i18n="stat2">Happy Clients</span></div>
+        <div class="stat"><b>12M+</b><span data-i18n="stat3">Ad Budget Managed</span></div>
+        <div class="stat"><b>98%</b><span data-i18n="stat4">Client Satisfaction</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="container">
+      <div class="head">
+        <div class="eyebrow" data-i18n="why_eyebrow">Why RheinReach</div>
+        <h2 data-i18n="why_h2">Built different, on purpose.</h2>
+      </div>
+      <div class="grid three">
+        <article class="card">
+          <h3 data-i18n="w1_t">AI-First Approach</h3>
+          <p data-i18n="w1_p">We don't use AI as a buzzword — it's the foundation of every campaign. Automated bidding, predictive audiences, and generative creatives.</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="w2_t">DACH Expertise</h3>
+          <p data-i18n="w2_p">We know the German market. Culturally resonant messaging, GDPR-compliant processes, and a network of local partners.</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="w3_t">Full-Service from One Source</h3>
+          <p data-i18n="w3_p">No ping-pong between agencies. Strategy, execution, and reporting — all with us. One contact, one goal.</p>
+        </article>
+      </div>
+<!--      <div class="steps">
+        <div class="step"><i>01</i> Strategie</div>
+        <div class="step"><i>02</i> Kampagnen</div>
+        <div class="step"><i>03</i> Analyse</div>
+        <div class="step"><i>04</i> Reporting</div>
+      </div> -->
+    </div>
+  </section>
+
+  <section class="quote-wrap">
+    <div class="container">
+      <blockquote>
+        <p data-i18n="quote">“RheinReach tripled our ROAS in three months. The AI-powered optimization is on another level.”</p>
+        <div class="author">
+          <div class="avatar">S</div>
+          <div>
+            <strong>Thomas</strong>
+            <small>CMO, TechMittelstand GmbH</small>
+          </div>
+        </div>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="cta" id="contact">
+    <div class="container">
+      <div class="cta-box">
+        <h2 data-i18n="cta_h2">Ready for smarter advertising?</h2>
+        <p data-i18n="cta_p">Let's find out together how AI can maximize your advertising budget.</p>
+        <a href="mailto:rheinreach@gmail.com" class="btn" data-i18n="cta_btn">Free Initial Consultation</a>
+        <a href="mailto:rheinreach@gmail.com" class="mail">rheinreach@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div>
+        <a href="#" class="brand lg" aria-label="RheinReach">
+          <img src="logo.png" alt="RheinReach" onerror="this.parentNode.classList.add('no-img');this.parentNode.innerHTML='<span class=&quot;logo&quot;>Rhein<span>Reach</span></span>'">
+        </a>
+        <p data-i18n="foot_tag">AI advertising that delivers results.</p>
+      </div>
+      <div>
+        <h4 data-i18n="foot_services">Services</h4>
+        <ul>
+          <li><a href="#services" data-i18n="s1_t">AI Strategy</a></li>
+          <li><a href="#services" data-i18n="foot_campaigns">Campaigns</a></li>
+          <li><a href="#services" data-i18n="s3_t">Performance Analytics</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="foot_company">Company</h4>
+        <ul>
+          <li><a href="#about" data-i18n="foot_about">About Us</a></li>
+          <li><a href="#results" data-i18n="foot_cases">Case Studies</a></li>
+          <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="foot_legal">Legal</h4>
+        <ul>
+          <li><a href="#" data-i18n="foot_privacy">Privacy Policy</a></li>
+          <li><a href="#" data-i18n="foot_imprint">Imprint</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span data-i18n="copy">© 2026 RheinReach GmbH. All rights reserved.</span>
+      <span data-i18n="country">Germany · Deutschland</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var I18N = {
+    en: {
+      title: "RheinReach – AI Advertising. The Next Level.",
+      meta: "Full-service digital advertising for mid-market companies in the DACH region — powered by AI, delivered by experts.",
+      label: "🇬🇧 EN",
+      nav_services: "Services", nav_results: "Results", nav_about: "About", nav_contact: "Contact",
+      get_started: "Get Started", learn_more: "Learn More",
+      badge: "DACH-Region",
+      h1a: "AI Advertising.", h1b: "The Next Level.",
+      hero_p: "RheinReach is a full-service digital advertising agency based in Bonn, helping companies across Europe turn their advertising budgets into measurable growth. We combine artificial intelligence with experienced advertising specialists, so every campaign has the speed and precision of automation and the judgment of people who know your market. — powered by AI, delivered by experts.",
+      what_we_do: "What we do",
+      services_h2: "Everything from one source.",
+      services_lead: "From strategy to analytics — we handle every phase of your digital advertising.",
+      s1_t: "AI Strategy",
+      s1_p: "Data-driven advertising strategies that reach your target audience with precision. AI analyzes markets, competitors, and opportunities in real time.",
+      s2_t: "Campaign Management",
+      s2_p: "Google, Meta, LinkedIn — we plan, launch, and continuously optimize your campaigns for maximum ROI.",
+      s3_t: "Performance Analytics",
+      s3_p: "Transparent dashboards, clear KPIs, and monthly reports. You see exactly what your budget achieves.",
+      stat1: "Avg. ROAS Increase", stat2: "Happy Clients", stat3: "Ad Budget Managed", stat4: "Client Satisfaction",
+      why_eyebrow: "Why RheinReach", why_h2: "Built different, on purpose.",
+      w1_t: "AI-First Approach",
+      w1_p: "We don't use AI as a buzzword — it's the foundation of every campaign. Automated bidding, predictive audiences, and generative creatives.",
+      w2_t: "DACH Expertise",
+      w2_p: "We know the German market. Culturally resonant messaging, GDPR-compliant processes, and a network of local partners.",
+      w3_t: "Full-Service from One Source",
+      w3_p: "No ping-pong between agencies. Strategy, execution, and reporting — all with us. One contact, one goal.",
+      quote: "“RheinReach tripled our ROAS in three months. The AI-powered optimization is on another level.”",
+      cta_h2: "Ready for smarter advertising?",
+      cta_p: "Let's find out together how AI can maximize your advertising budget.",
+      cta_btn: "Free Initial Consultation",
+      foot_tag: "AI advertising that delivers results.",
+      foot_services: "Services", foot_campaigns: "Campaigns",
+      foot_company: "Company", foot_about: "About Us", foot_cases: "Case Studies",
+      foot_legal: "Legal", foot_privacy: "Privacy Policy", foot_imprint: "Imprint",
+      copy: "© 2026 RheinReach GmbH. All rights reserved.",
+      country: "Germany · Deutschland"
+    },
+    de: {
+      title: "RheinReach – KI-Werbung. Das nächste Level.",
+      meta: "Full-Service-Agentur für digitale Werbung für mittelständische Unternehmen im DACH-Raum – KI-gestützt, von Experten umgesetzt.",
+      label: "🇩🇪 DE",
+      nav_services: "Leistungen", nav_results: "Ergebnisse", nav_about: "Über uns", nav_contact: "Kontakt",
+      get_started: "Jetzt starten", learn_more: "Mehr erfahren",
+      badge: "DACH-Region",
+      h1a: "KI-Werbung.", h1b: "Das nächste Level.",
+      hero_p: "RheinReach ist eine Full-Service-Agentur für digitale Werbung mit Sitz in Bonn und unterstützt Unternehmen in ganz Europa dabei, ihre Werbebudgets in messbares Wachstum zu verwandeln. Wir verbinden künstliche Intelligenz mit erfahrenen Werbespezialisten, sodass jede Kampagne die Geschwindigkeit und Präzision der Automatisierung mit dem Urteilsvermögen von Menschen vereint, die Ihren Markt kennen. — KI-gestützt, von Experten umgesetzt.",
+      what_we_do: "Was wir tun",
+      services_h2: "Alles aus einer Hand.",
+      services_lead: "Von der Strategie bis zur Analyse – wir übernehmen jede Phase Ihrer digitalen Werbung.",
+      s1_t: "KI-Strategie",
+      s1_p: "Datenbasierte Werbestrategien, die Ihre Zielgruppe präzise erreichen. KI analysiert Märkte, Wettbewerber und Chancen in Echtzeit.",
+      s2_t: "Kampagnenmanagement",
+      s2_p: "Google, Meta, LinkedIn – wir planen, starten und optimieren Ihre Kampagnen kontinuierlich für maximalen ROI.",
+      s3_t: "Performance-Analyse",
+      s3_p: "Transparente Dashboards, klare KPIs und monatliche Berichte. Sie sehen genau, was Ihr Budget bewirkt.",
+      stat1: "Ø Steigerung des ROAS", stat2: "Zufriedene Kunden", stat3: "Verwaltetes Werbebudget", stat4: "Kundenzufriedenheit",
+      why_eyebrow: "Warum RheinReach", why_h2: "Bewusst anders.",
+      w1_t: "KI-first-Ansatz",
+      w1_p: "Wir nutzen KI nicht als Schlagwort – sie ist das Fundament jeder Kampagne. Automatisiertes Bidding, prädiktive Zielgruppen und generative Werbemittel.",
+      w2_t: "DACH-Expertise",
+      w2_p: "Wir kennen den deutschen Markt. Kulturell passende Botschaften, DSGVO-konforme Prozesse und ein Netzwerk lokaler Partner.",
+      w3_t: "Full-Service aus einer Hand",
+      w3_p: "Kein Hin und Her zwischen Agenturen. Strategie, Umsetzung und Reporting – alles bei uns. Ein Ansprechpartner, ein Ziel.",
+      quote: "„RheinReach hat unseren ROAS in drei Monaten verdreifacht. Die KI-gestützte Optimierung spielt in einer ganz anderen Liga.“",
+      cta_h2: "Bereit für intelligentere Werbung?",
+      cta_p: "Finden wir gemeinsam heraus, wie KI Ihr Werbebudget maximieren kann.",
+      cta_btn: "Kostenloses Erstgespräch",
+      foot_tag: "KI-Werbung, die Ergebnisse liefert.",
+      foot_services: "Leistungen", foot_campaigns: "Kampagnen",
+      foot_company: "Unternehmen", foot_about: "Über uns", foot_cases: "Fallstudien",
+      foot_legal: "Rechtliches", foot_privacy: "Datenschutzerklärung", foot_imprint: "Impressum",
+      copy: "© 2026 RheinReach GmbH. Alle Rechte vorbehalten.",
+      country: "Deutschland"
+    },
+    tr: {
+      title: "RheinReach – Yapay Zekâ Reklamcılığı. Bir Üst Seviye.",
+      meta: "DACH bölgesindeki orta ölçekli şirketler için tam hizmet dijital reklamcılık – yapay zekâ destekli, uzmanlarca hayata geçirilir.",
+      label: "🇹🇷 TR",
+      nav_services: "Hizmetler", nav_results: "Sonuçlar", nav_about: "Hakkımızda", nav_contact: "İletişim",
+      get_started: "Hemen Başla", learn_more: "Daha Fazla Bilgi",
+      badge: "DACH Bölgesi",
+      h1a: "Yapay Zekâ Reklamcılığı.", h1b: "Bir Üst Seviye.",
+      hero_p: "RheinReach, merkezi Bonn'da bulunan ve Avrupa genelindeki şirketlerin reklam bütçelerini ölçülebilir büyümeye dönüştürmelerine yardımcı olan tam hizmet bir dijital reklam ajansıdır. Yapay zekâyı deneyimli reklam uzmanlarıyla birleştiriyoruz; böylece her kampanya, otomasyonun hızını ve hassasiyetini pazarınızı tanıyan insanların sağduyusuyla buluşturur. — Yapay zekâ destekli, uzmanlarca hayata geçirilir.",
+      what_we_do: "Neler yapıyoruz",
+      services_h2: "Her şey tek elden.",
+      services_lead: "Stratejiden analize – dijital reklamcılığınızın her aşamasını biz yönetiyoruz.",
+      s1_t: "Yapay Zekâ Stratejisi",
+      s1_p: "Hedef kitlenize hassas biçimde ulaşan, veriye dayalı reklam stratejileri. Yapay zekâ pazarları, rakipleri ve fırsatları gerçek zamanlı analiz eder.",
+      s2_t: "Kampanya Yönetimi",
+      s2_p: "Google, Meta, LinkedIn – kampanyalarınızı planlıyor, başlatıyor ve maksimum yatırım getirisi için sürekli optimize ediyoruz.",
+      s3_t: "Performans Analizi",
+      s3_p: "Şeffaf panolar, net KPI'lar ve aylık raporlar. Bütçenizin tam olarak ne sağladığını görürsünüz.",
+      stat1: "Ort. ROAS Artışı", stat2: "Mutlu Müşteri", stat3: "Yönetilen Reklam Bütçesi", stat4: "Müşteri Memnuniyeti",
+      why_eyebrow: "Neden RheinReach", why_h2: "Bilinçli olarak farklı.",
+      w1_t: "Yapay Zekâ Öncelikli Yaklaşım",
+      w1_p: "Yapay zekâyı bir moda sözcük olarak kullanmıyoruz – her kampanyanın temelidir. Otomatik teklif verme, tahmine dayalı hedef kitleler ve üretken kreatifler.",
+      w2_t: "DACH Uzmanlığı",
+      w2_p: "Alman pazarını tanıyoruz. Kültürel olarak yankı uyandıran mesajlar, GDPR uyumlu süreçler ve yerel iş ortakları ağı.",
+      w3_t: "Tek Elden Tam Hizmet",
+      w3_p: "Ajanslar arasında gidip gelme yok. Strateji, uygulama ve raporlama – hepsi bizde. Tek muhatap, tek hedef.",
+      quote: "“RheinReach üç ayda ROAS'ımızı üçe katladı. Yapay zekâ destekli optimizasyon bambaşka bir seviyede.”",
+      cta_h2: "Daha akıllı reklamcılığa hazır mısınız?",
+      cta_p: "Yapay zekânın reklam bütçenizi nasıl en üst düzeye çıkarabileceğini birlikte keşfedelim.",
+      cta_btn: "Ücretsiz İlk Görüşme",
+      foot_tag: "Sonuç getiren yapay zekâ reklamcılığı.",
+      foot_services: "Hizmetler", foot_campaigns: "Kampanyalar",
+      foot_company: "Şirket", foot_about: "Hakkımızda", foot_cases: "Vaka Çalışmaları",
+      foot_legal: "Yasal", foot_privacy: "Gizlilik Politikası", foot_imprint: "Yasal Bildirim (Impressum)",
+      copy: "© 2026 RheinReach GmbH. Tüm hakları saklıdır.",
+      country: "Almanya · Deutschland"
+    }
+  };
+
+  var btn = document.getElementById('langbtn');
+  var menu = document.getElementById('langmenu');
+  var cur = document.getElementById('langcur');
+  var metaDesc = document.querySelector('meta[name="description"]');
+
+  function setLang(code, save) {
+    var d = I18N[code];
+    if (!d) return;
+    document.documentElement.lang = code;
+    document.title = d.title;
+    if (metaDesc) metaDesc.setAttribute('content', d.meta);
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var v = d[el.getAttribute('data-i18n')];
+      if (v !== undefined) el.textContent = v;
+    });
+    cur.textContent = d.label;
+    menu.querySelectorAll('button').forEach(function (b) {
+      b.setAttribute('aria-current', b.getAttribute('data-lang') === code ? 'true' : 'false');
+    });
+    if (save) { try { localStorage.setItem('rr-lang', code); } catch (e) {} }
+  }
+
+  function closeMenu() { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var open = menu.hidden;
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  menu.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-lang]');
+    if (!b) return;
+    setLang(b.getAttribute('data-lang'), true);
+    closeMenu();
+  });
+  document.addEventListener('click', closeMenu);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+
+  var saved = null;
+  try { saved = localStorage.getItem('rr-lang'); } catch (e) {}
+  setLang(saved && I18N[saved] ? saved : 'en', false);
+})();
+</script>
+
+</body>
+</html>
