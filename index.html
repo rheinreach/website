@@ -1,502 +1,61 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RheinReach – AI Advertising. The Next Level.</title>
-<link rel="icon" href="logo.png">
-<meta name="description" content="Full-service digital advertising for mid-market companies in the DACH region — powered by AI, delivered by experts.">
+<!doctype html><html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RheinReach | KI-gestützte Foto-, Video- und Werbeproduktion</title>
+<meta name="claude:search" content="German one-page website for RheinReach, an advertising company producing photos, video and ad media with AI software. It presents the services, the workflow and a contact option in violet, magenta and cyan, switchable between German and English.">
 <style>
-  :root {
-    --bg: #0b1020;
-    --bg-alt: #111833;
-    --card: #161f40;
-    --text: #eef1fb;
-    --muted: #a3acc8;
-    --accent: #5b8cff;
-    --accent-2: #8a5bff;
-    --border: rgba(255,255,255,.09);
-    --radius: 16px;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-  }
-  a { color: inherit; text-decoration: none; }
-  .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-  section { padding: 88px 0; }
-
-  /* Header */
-  header {
-    position: sticky; top: 0; z-index: 10;
-    background: #ffffff;
-    border-bottom: 1px solid #e5e8f0;
-    box-shadow: 0 2px 12px rgba(11,16,32,.06);
-  }
-  header .nav-links { color: #4a5578; }
-  header .nav-links a:hover { color: #0b5394; }
-  header .logo { color: #0b5394; }
-  header .logo span { color: #1597b8; }
-  header .brand { border-radius: 0; }
-  .nav { display: flex; align-items: center; justify-content: space-between; height: 80px; gap: 16px; }
-  .logo { font-weight: 800; font-size: 1.25rem; letter-spacing: -.02em; }
-  .logo span { color: var(--accent); }
-  .brand { display: block; background: #fff; border-radius: 12px; overflow: hidden; width: 104px; flex: none; }
-  .brand img { display: block; width: 100%; height: auto; }
-  .brand.lg { width: 140px; }
-  .brand.no-img { background: none; width: auto; overflow: visible; }
-  .nav-links { display: flex; gap: 28px; font-size: .95rem; color: var(--muted); }
-  .nav-links a:hover { color: var(--text); }
-  .nav-right { display: flex; align-items: center; gap: 14px; }
-
-  /* Language switcher */
-  .langsw { position: relative; }
-  .lang {
-    font: inherit; font-size: .85rem; cursor: pointer;
-    background: #fff; color: #4a5578; border: 1px solid #d9deea;
-    padding: 6px 12px; border-radius: 999px; display: flex; align-items: center; gap: 6px;
-  }
-  .lang:hover { border-color: #0b5394; color: #0b5394; }
-  .lang .caret { font-size: .65rem; opacity: .7; }
-  .langmenu {
-    position: absolute; right: 0; top: calc(100% + 8px); min-width: 150px; list-style: none;
-    background: #fff; border: 1px solid #e5e8f0; border-radius: 12px; padding: 6px;
-    box-shadow: 0 12px 30px rgba(11,16,32,.15);
-  }
-  .langmenu[hidden] { display: none; }
-  .langmenu button {
-    width: 100%; text-align: left; font: inherit; font-size: .9rem; cursor: pointer;
-    background: none; border: 0; color: #2a3354; padding: 9px 12px; border-radius: 8px;
-  }
-  .langmenu button:hover { background: #f0f4ff; }
-  .langmenu button[aria-current="true"] { font-weight: 700; color: #0b5394; }
-
-  .btn {
-    display: inline-block; padding: 12px 24px; border-radius: 999px; font-weight: 600; font-size: .95rem;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
-    transition: transform .15s, box-shadow .15s;
-  }
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(91,140,255,.35); }
-  .btn.ghost { background: transparent; border: 1px solid var(--border); }
-  .btn.ghost:hover { box-shadow: none; border-color: var(--accent); }
-  .btn.small { padding: 9px 18px; font-size: .88rem; }
-
-  /* Hero */
-  .hero { text-align: center; padding: 120px 0 100px; background:
-    radial-gradient(ellipse at 50% 0%, rgba(91,140,255,.22), transparent 60%); }
-  .badge { display: inline-block; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase;
-    color: var(--accent); border: 1px solid var(--border); padding: 6px 14px; border-radius: 999px; margin-bottom: 24px; }
-  h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); line-height: 1.05; letter-spacing: -.03em; font-weight: 800; }
-  h1 .grad { display: block; background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .hero p { max-width: 620px; margin: 24px auto 36px; color: var(--muted); font-size: 1.15rem; }
-  .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-
-  /* Section headings */
-  .eyebrow { color: var(--accent); font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; }
-  h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -.02em; margin: 8px 0 12px; line-height: 1.15; }
-  .lead { color: var(--muted); max-width: 560px; }
-  .head { margin-bottom: 48px; }
-
-  /* Cards */
-  .grid { display: grid; gap: 20px; }
-  .grid.three { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; transition: transform .2s, border-color .2s; }
-  .card:hover { transform: translateY(-4px); border-color: rgba(91,140,255,.5); }
-  .card h3 { font-size: 1.2rem; margin-bottom: 10px; }
-  .card p { color: var(--muted); font-size: .96rem; }
-  .icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 18px;
-    background: linear-gradient(135deg, rgba(91,140,255,.25), rgba(138,91,255,.25)); font-size: 1.3rem; }
-
-  /* Stats */
-  .stats { background: var(--bg-alt); padding: 64px 0; border-block: 1px solid var(--border); }
-  .stats .grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); text-align: center; }
-  .stat b { display: block; font-size: 2.8rem; font-weight: 800; letter-spacing: -.02em;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .stat span { color: var(--muted); font-size: .95rem; }
-
-  /* Process */
-  .steps { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
-  .step { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--border);
-    padding: 12px 22px; border-radius: 999px; font-weight: 600; }
-  .step i { font-style: normal; color: var(--accent); font-size: .85rem; }
-
-  /* Testimonial */
-  .quote-wrap { background: var(--bg-alt); }
-  blockquote { max-width: 760px; margin: 0 auto; text-align: center; }
-  blockquote p { font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.4; font-weight: 500; letter-spacing: -.01em; }
-  .author { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 30px; text-align: left; }
-  .avatar { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-weight: 700;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
-  .author small { display: block; color: var(--muted); }
-
-  /* CTA */
-  .cta { text-align: center; }
-  .cta-box { background: linear-gradient(135deg, rgba(91,140,255,.18), rgba(138,91,255,.18)); border: 1px solid var(--border);
-    border-radius: 28px; padding: 64px 24px; }
-  .cta-box p { color: var(--muted); max-width: 520px; margin: 0 auto 28px; }
-  .mail { display: block; margin-top: 20px; color: var(--muted); }
-  .mail:hover { color: var(--text); }
-
-  /* Footer */
-  footer { border-top: 1px solid var(--border); padding: 56px 0 32px; }
-  .foot { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; }
-  .foot p { color: var(--muted); font-size: .92rem; max-width: 260px; margin-top: 10px; }
-  .foot h4 { font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 14px; }
-  .foot li { list-style: none; margin-bottom: 8px; font-size: .95rem; }
-  .foot li a:hover { color: var(--accent); }
-  .copy { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 40px; padding-top: 24px;
-    border-top: 1px solid var(--border); color: var(--muted); font-size: .85rem; }
-
-  @media (max-width: 760px) {
-    .nav-links { display: none; }
-    section { padding: 64px 0; }
-    .hero { padding: 80px 0 70px; }
-    .foot { grid-template-columns: 1fr 1fr; }
-    .foot > div:first-child { grid-column: 1 / -1; }
-    .btn.small { padding: 8px 14px; }
-  }
-</style>
-</head>
-<body>
-
-<header>
-  <div class="container nav">
-    <a href="#" class="brand" aria-label="RheinReach">
-      <img src="logo.png" alt="RheinReach" onerror="this.parentNode.classList.add('no-img');this.parentNode.innerHTML='<span class=&quot;logo&quot;>Rhein<span>Reach</span></span>'">
-    </a>
-    <nav class="nav-links">
-      <a href="#services" data-i18n="nav_services">Services</a>
-      <a href="#results" data-i18n="nav_results">Results</a>
-      <a href="#about" data-i18n="nav_about">About</a>
-      <a href="#contact" data-i18n="nav_contact">Contact</a>
-    </nav>
-    <div class="nav-right">
-      <div class="langsw" id="langsw">
-        <button type="button" class="lang" id="langbtn" aria-haspopup="true" aria-expanded="false" aria-label="Language">
-          <span id="langcur">🇬🇧 EN</span><span class="caret">▾</span>
-        </button>
-        <ul class="langmenu" id="langmenu" hidden>
-          <li><button type="button" data-lang="en">🇬🇧 English</button></li>
-          <li><button type="button" data-lang="de">🇩🇪 Deutsch</button></li>
-          <li><button type="button" data-lang="tr">🇹🇷 Türkçe</button></li>
-        </ul>
-      </div>
-      <a href="#contact" class="btn small" data-i18n="get_started">Get Started</a>
-    </div>
-  </div>
-</header>
-
-<main>
-  <section class="hero">
-    <div class="container">
-      <span class="badge" data-i18n="badge">DACH-Region</span>
-      <h1><span data-i18n="h1a">AI Advertising.</span><span class="grad" data-i18n="h1b">The Next Level.</span></h1>
-      <p data-i18n="hero_p">RheinReach is a full-service digital advertising agency based in Bonn, helping companies across Europe turn their advertising budgets into measurable growth. We combine artificial intelligence with experienced advertising specialists, so every campaign has the speed and precision of automation and the judgment of people who know your market. — powered by AI, delivered by experts.</p>
-      <div class="hero-btns">
-        <a href="#contact" class="btn" data-i18n="get_started">Get Started</a>
-        <a href="#services" class="btn ghost" data-i18n="learn_more">Learn More</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="services">
-    <div class="container">
-      <div class="head">
-        <div class="eyebrow" data-i18n="what_we_do">What we do</div>
-        <h2 data-i18n="services_h2">Everything from one source.</h2>
-        <p class="lead" data-i18n="services_lead">From strategy to analytics — we handle every phase of your digital advertising.</p>
-      </div>
-      <div class="grid three">
-        <article class="card">
-          <div class="icon">🧠</div>
-          <h3 data-i18n="s1_t">AI Strategy</h3>
-          <p data-i18n="s1_p">Data-driven advertising strategies that reach your target audience with precision. AI analyzes markets, competitors, and opportunities in real time.</p>
-        </article>
-        <article class="card">
-          <div class="icon">🚀</div>
-          <h3 data-i18n="s2_t">Campaign Management</h3>
-          <p data-i18n="s2_p">Google, Meta, LinkedIn — we plan, launch, and continuously optimize your campaigns for maximum ROI.</p>
-        </article>
-        <article class="card">
-          <div class="icon">📊</div>
-          <h3 data-i18n="s3_t">Performance Analytics</h3>
-          <p data-i18n="s3_p">Transparent dashboards, clear KPIs, and monthly reports. You see exactly what your budget achieves.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <div class="stats" id="results">
-    <div class="container">
-      <div class="grid">
-        <div class="stat"><b>340%+</b><span data-i18n="stat1">Avg. ROAS Increase</span></div>
-        <div class="stat"><b>50+</b><span data-i18n="stat2">Happy Clients</span></div>
-        <div class="stat"><b>12M+</b><span data-i18n="stat3">Ad Budget Managed</span></div>
-        <div class="stat"><b>98%</b><span data-i18n="stat4">Client Satisfaction</span></div>
-      </div>
-    </div>
-  </div>
-
-  <section id="about">
-    <div class="container">
-      <div class="head">
-        <div class="eyebrow" data-i18n="why_eyebrow">Why RheinReach</div>
-        <h2 data-i18n="why_h2">Built different, on purpose.</h2>
-      </div>
-      <div class="grid three">
-        <article class="card">
-          <h3 data-i18n="w1_t">AI-First Approach</h3>
-          <p data-i18n="w1_p">We don't use AI as a buzzword — it's the foundation of every campaign. Automated bidding, predictive audiences, and generative creatives.</p>
-        </article>
-        <article class="card">
-          <h3 data-i18n="w2_t">DACH Expertise</h3>
-          <p data-i18n="w2_p">We know the German market. Culturally resonant messaging, GDPR-compliant processes, and a network of local partners.</p>
-        </article>
-        <article class="card">
-          <h3 data-i18n="w3_t">Full-Service from One Source</h3>
-          <p data-i18n="w3_p">No ping-pong between agencies. Strategy, execution, and reporting — all with us. One contact, one goal.</p>
-        </article>
-      </div>
-<!--      <div class="steps">
-        <div class="step"><i>01</i> Strategie</div>
-        <div class="step"><i>02</i> Kampagnen</div>
-        <div class="step"><i>03</i> Analyse</div>
-        <div class="step"><i>04</i> Reporting</div>
-      </div> -->
-    </div>
-  </section>
-
-  <section class="quote-wrap">
-    <div class="container">
-      <blockquote>
-        <p data-i18n="quote">“RheinReach tripled our ROAS in three months. The AI-powered optimization is on another level.”</p>
-        <div class="author">
-          <div class="avatar">S</div>
-          <div>
-            <strong>Thomas</strong>
-            <small>CMO, TechMittelstand GmbH</small>
-          </div>
-        </div>
-      </blockquote>
-    </div>
-  </section>
-
-  <section class="cta" id="contact">
-    <div class="container">
-      <div class="cta-box">
-        <h2 data-i18n="cta_h2">Ready for smarter advertising?</h2>
-        <p data-i18n="cta_p">Let's find out together how AI can maximize your advertising budget.</p>
-        <a href="mailto:rheinreach@gmail.com" class="btn" data-i18n="cta_btn">Free Initial Consultation</a>
-        <a href="mailto:rheinreach@gmail.com" class="mail">rheinreach@gmail.com</a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="container">
-    <div class="foot">
-      <div>
-        <a href="#" class="brand lg" aria-label="RheinReach">
-          <img src="logo.png" alt="RheinReach" onerror="this.parentNode.classList.add('no-img');this.parentNode.innerHTML='<span class=&quot;logo&quot;>Rhein<span>Reach</span></span>'">
-        </a>
-        <p data-i18n="foot_tag">AI advertising that delivers results.</p>
-      </div>
-      <div>
-        <h4 data-i18n="foot_services">Services</h4>
-        <ul>
-          <li><a href="#services" data-i18n="s1_t">AI Strategy</a></li>
-          <li><a href="#services" data-i18n="foot_campaigns">Campaigns</a></li>
-          <li><a href="#services" data-i18n="s3_t">Performance Analytics</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 data-i18n="foot_company">Company</h4>
-        <ul>
-          <li><a href="#about" data-i18n="foot_about">About Us</a></li>
-          <li><a href="#results" data-i18n="foot_cases">Case Studies</a></li>
-          <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 data-i18n="foot_legal">Legal</h4>
-        <ul>
-          <li><a href="#" data-i18n="foot_privacy">Privacy Policy</a></li>
-          <li><a href="#" data-i18n="foot_imprint">Imprint</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="copy">
-      <span data-i18n="copy">© 2026 RheinReach GmbH. All rights reserved.</span>
-      <span data-i18n="country">Germany · Deutschland</span>
-    </div>
-  </div>
-</footer>
-
+:root{--bg:#fdfcff;--soft:#f2ecff;--ink:#190b3d;--blue:#5b16e0;--teal:#c0107f;--amber:#20e3ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d0524;--soft:#180a3d;--ink:#f3eeff;--blue:#b99cff;--teal:#ff6ac8}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d0524;--soft:#180a3d;--ink:#f3eeff;--blue:#b99cff;--teal:#ff6ac8}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}*{box-sizing:inherit}
+html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.65 "Segoe UI",system-ui,sans-serif}
+.w{max-width:68rem;margin:auto;padding:0 1.25rem}
+nav{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:flex-end;padding:1.2rem 0}
+a{color:var(--blue)}nav a{text-decoration:none;font-weight:600}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:3rem;align-items:center;padding:2rem 0 4rem}
+h1,h2,h3{font-family:Montserrat,"Segoe UI",system-ui,sans-serif;line-height:1.15;color:var(--blue);margin:0 0 1rem;hyphens:auto}
+h1{font-size:clamp(2.2rem,5vw,3.6rem);letter-spacing:-.02em}h2{font-size:clamp(1.7rem,3.5vw,2.4rem)}h3{font-size:1.25rem;color:var(--teal);margin-bottom:.4rem}
+.logo{background:#fff;padding:1.5rem;border-radius:50% 50% 1.5rem 1.5rem;box-shadow:0 1.5rem 4rem #8b3dff33}.logo img{display:block;width:100%}
+.btn{display:inline-block;background:linear-gradient(100deg,#6a11f0,#d6108a);color:#fff;padding:.85rem 1.6rem;border-radius:3rem;text-decoration:none;font-weight:600}
+.river{display:block;width:100%;height:5rem}
+section{padding:4rem 0}.soft{background:var(--soft)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem 3rem;padding:1.6rem 0;border-top:1px solid #8b3dff55}
+.row p,.row h3{margin:0}
+ol{list-style:none;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:2rem}
+li{counter-increment:s;border-left:2px solid var(--teal);padding-left:1.2rem}li:before{content:counter(s);display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--amber);color:#190b3d;font-weight:700;margin-bottom:.8rem}
+.cta{background:linear-gradient(120deg,#2a0a8f,#7b12e8 50%,#d6108a);color:#fff;text-align:center}.cta h2{color:#fff}.cta .btn{background:var(--amber);color:#190b3d}
+footer{padding:2rem 0;font-size:.9rem}
+a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+h1{background:linear-gradient(100deg,#6a11f0,#d6108a 60%,#e0560a);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.1em}
+body{background-image:radial-gradient(40rem 30rem at 0 0,#20e3ff30,transparent),radial-gradient(45rem 35rem at 100% 5%,#ff2ea630,transparent);background-repeat:no-repeat}
+.logo{box-shadow:-1.5rem 1rem 4rem #20e3ff55,1.5rem 1rem 4rem #ff2ea655}
+nav{align-items:center}select{font:inherit;padding:.35rem .7rem;border-radius:2rem;border:2px solid #8b3dff;background:var(--bg);color:var(--ink)}
+select:focus-visible{outline:3px solid #20e3ff;outline-offset:2px}
+</style></head><body>
+<header class="w"><nav><a href="#leistungen" data-en="Services">Leistungen</a><a href="#ablauf" data-en="Process">Ablauf</a><a href="#kontakt" data-en="Contact">Kontakt</a><select id="lang" aria-label="Sprache / Language"><option value="de">Deutsch</option><option value="en">English</option></select></nav>
+<div class="hero"><div><h1 data-en="Advertising from the Rhineland, made for the AI age">Werbung aus dem Rheinland, gemacht für das KI-Zeitalter</h1>
+<p data-en="RheinReach creates and produces digital photos, video content and advertising media for businesses, using AI-powered software.">RheinReach erstellt und produziert digitale Fotos, Videoinhalte und Werbemedien für Unternehmen, unterstützt durch KI-gestützte Software.</p>
+<a class="btn" href="#kontakt" data-en="Start a project">Projekt anfragen</a></div>
+<div class="logo"><img src="data:image/webp;base64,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" alt="RheinReach Logo"></div></div></header>
+<svg class="river" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g"><stop stop-color="#20e3ff"/><stop offset=".5" stop-color="#8b3dff"/><stop offset="1" stop-color="#ff2ea6"/></linearGradient></defs><path d="M0 50C250 0 400 90 650 45S1000 10 1200 35V80H0Z" style="fill:var(--soft)"/><path d="M0 50C250 0 400 90 650 45S1000 10 1200 35" fill="none" stroke="url(#g)" stroke-width="3"/></svg>
+<section class="soft" id="leistungen"><div class="w"><h2 data-en="What we produce for you">Was wir für Sie produzieren</h2>
+<div class="row"><h3 data-en="Digital photos">Digitale Fotos</h3><p data-en="Product, brand and campaign visuals for your website, shop and social media.">Produkt-, Marken- und Kampagnenmotive für Website, Shop und soziale Netzwerke.</p></div>
+<div class="row"><h3 data-en="Video content">Videoinhalte</h3><p data-en="Commercials, short videos and company clips, tailored to each channel.">Werbespots, Kurzvideos und Unternehmensclips, passend zum jeweiligen Kanal.</p></div>
+<div class="row"><h3 data-en="Advertising media">Werbemedien</h3><p data-en="Ads, banners and visuals for digital campaigns in one consistent style.">Anzeigen, Banner und Motive für digitale Kampagnen in einem einheitlichen Stil.</p></div>
+<div class="row"><h3 data-en="Media and content services">Medien- und Content-Dienste</h3><p data-en="Supporting services such as content planning, editing and adaptation to different formats.">Begleitende Leistungen wie Content-Planung, Bearbeitung und Anpassung für verschiedene Formate.</p></div><div class="row"><h3 data-en="Digital marketing products">Digitale Marketingprodukte</h3><p data-en="Digital stamp cards, vouchers and coupons that reward your customers and bring them back.">Digitale Stempelkarten, Gutscheine und Coupons, die Ihre Kundschaft belohnen und zum Wiederkommen einladen.</p></div></div></section>
+<section id="ablauf"><div class="w"><h2 data-en="How your content is made">So entsteht Ihr Inhalt</h2><ol>
+<li><h3 data-en="Conversation">Gespräch</h3><span data-en="We clarify your goal, audience and brand identity.">Wir klären Ziel, Zielgruppe und Markenauftritt.</span></li>
+<li><h3 data-en="Concept">Konzept</h3><span data-en="You receive ideas, a style direction and a plan.">Sie erhalten Ideen, Stilrichtung und Plan.</span></li>
+<li><h3 data-en="Production">Produktion</h3><span data-en="We create images and video with AI tools and creative oversight.">Wir erstellen Bild und Video mit KI-Werkzeugen und gestalterischer Kontrolle.</span></li>
+<li><h3 data-en="Delivery">Übergabe</h3><span data-en="After your approval, we deliver finished files for your channels.">Nach Ihrer Freigabe liefern wir fertige Dateien für Ihre Kanäle.</span></li></ol></div></section>
+<section class="cta" id="kontakt"><div class="w"><h2 data-en="What would you like more people to know about?">Was möchten Sie bekannter machen?</h2><p data-en="Tell us briefly what it is about and when you need the content.">Schreiben Sie uns kurz, worum es geht und bis wann Sie die Inhalte brauchen.</p><a class="btn" href="mailto:rheinreach@gmail.com?subject=Projektanfrage" data-en="Contact rheinreach@gmail.com">Kontakt: rheinreach@gmail.com</a></div></section>
+<footer class="w" data-en="© 2026 RheinReach. Legal notice and privacy policy to follow.">© 2026 RheinReach. Impressum und Datenschutzerklärung folgen.</footer>
 <script>
-(function () {
-  var I18N = {
-    en: {
-      title: "RheinReach – AI Advertising. The Next Level.",
-      meta: "Full-service digital advertising for mid-market companies in the DACH region — powered by AI, delivered by experts.",
-      label: "🇬🇧 EN",
-      nav_services: "Services", nav_results: "Results", nav_about: "About", nav_contact: "Contact",
-      get_started: "Get Started", learn_more: "Learn More",
-      badge: "DACH-Region",
-      h1a: "AI Advertising.", h1b: "The Next Level.",
-      hero_p: "RheinReach is a full-service digital advertising agency based in Bonn, helping companies across Europe turn their advertising budgets into measurable growth. We combine artificial intelligence with experienced advertising specialists, so every campaign has the speed and precision of automation and the judgment of people who know your market. — powered by AI, delivered by experts.",
-      what_we_do: "What we do",
-      services_h2: "Everything from one source.",
-      services_lead: "From strategy to analytics — we handle every phase of your digital advertising.",
-      s1_t: "AI Strategy",
-      s1_p: "Data-driven advertising strategies that reach your target audience with precision. AI analyzes markets, competitors, and opportunities in real time.",
-      s2_t: "Campaign Management",
-      s2_p: "Google, Meta, LinkedIn — we plan, launch, and continuously optimize your campaigns for maximum ROI.",
-      s3_t: "Performance Analytics",
-      s3_p: "Transparent dashboards, clear KPIs, and monthly reports. You see exactly what your budget achieves.",
-      stat1: "Avg. ROAS Increase", stat2: "Happy Clients", stat3: "Ad Budget Managed", stat4: "Client Satisfaction",
-      why_eyebrow: "Why RheinReach", why_h2: "Built different, on purpose.",
-      w1_t: "AI-First Approach",
-      w1_p: "We don't use AI as a buzzword — it's the foundation of every campaign. Automated bidding, predictive audiences, and generative creatives.",
-      w2_t: "DACH Expertise",
-      w2_p: "We know the German market. Culturally resonant messaging, GDPR-compliant processes, and a network of local partners.",
-      w3_t: "Full-Service from One Source",
-      w3_p: "No ping-pong between agencies. Strategy, execution, and reporting — all with us. One contact, one goal.",
-      quote: "“RheinReach tripled our ROAS in three months. The AI-powered optimization is on another level.”",
-      cta_h2: "Ready for smarter advertising?",
-      cta_p: "Let's find out together how AI can maximize your advertising budget.",
-      cta_btn: "Free Initial Consultation",
-      foot_tag: "AI advertising that delivers results.",
-      foot_services: "Services", foot_campaigns: "Campaigns",
-      foot_company: "Company", foot_about: "About Us", foot_cases: "Case Studies",
-      foot_legal: "Legal", foot_privacy: "Privacy Policy", foot_imprint: "Imprint",
-      copy: "© 2026 RheinReach GmbH. All rights reserved.",
-      country: "Germany · Deutschland"
-    },
-    de: {
-      title: "RheinReach – KI-Werbung. Das nächste Level.",
-      meta: "Full-Service-Agentur für digitale Werbung für mittelständische Unternehmen im DACH-Raum – KI-gestützt, von Experten umgesetzt.",
-      label: "🇩🇪 DE",
-      nav_services: "Leistungen", nav_results: "Ergebnisse", nav_about: "Über uns", nav_contact: "Kontakt",
-      get_started: "Jetzt starten", learn_more: "Mehr erfahren",
-      badge: "DACH-Region",
-      h1a: "KI-Werbung.", h1b: "Das nächste Level.",
-      hero_p: "RheinReach ist eine Full-Service-Agentur für digitale Werbung mit Sitz in Bonn und unterstützt Unternehmen in ganz Europa dabei, ihre Werbebudgets in messbares Wachstum zu verwandeln. Wir verbinden künstliche Intelligenz mit erfahrenen Werbespezialisten, sodass jede Kampagne die Geschwindigkeit und Präzision der Automatisierung mit dem Urteilsvermögen von Menschen vereint, die Ihren Markt kennen. — KI-gestützt, von Experten umgesetzt.",
-      what_we_do: "Was wir tun",
-      services_h2: "Alles aus einer Hand.",
-      services_lead: "Von der Strategie bis zur Analyse – wir übernehmen jede Phase Ihrer digitalen Werbung.",
-      s1_t: "KI-Strategie",
-      s1_p: "Datenbasierte Werbestrategien, die Ihre Zielgruppe präzise erreichen. KI analysiert Märkte, Wettbewerber und Chancen in Echtzeit.",
-      s2_t: "Kampagnenmanagement",
-      s2_p: "Google, Meta, LinkedIn – wir planen, starten und optimieren Ihre Kampagnen kontinuierlich für maximalen ROI.",
-      s3_t: "Performance-Analyse",
-      s3_p: "Transparente Dashboards, klare KPIs und monatliche Berichte. Sie sehen genau, was Ihr Budget bewirkt.",
-      stat1: "Ø Steigerung des ROAS", stat2: "Zufriedene Kunden", stat3: "Verwaltetes Werbebudget", stat4: "Kundenzufriedenheit",
-      why_eyebrow: "Warum RheinReach", why_h2: "Bewusst anders.",
-      w1_t: "KI-first-Ansatz",
-      w1_p: "Wir nutzen KI nicht als Schlagwort – sie ist das Fundament jeder Kampagne. Automatisiertes Bidding, prädiktive Zielgruppen und generative Werbemittel.",
-      w2_t: "DACH-Expertise",
-      w2_p: "Wir kennen den deutschen Markt. Kulturell passende Botschaften, DSGVO-konforme Prozesse und ein Netzwerk lokaler Partner.",
-      w3_t: "Full-Service aus einer Hand",
-      w3_p: "Kein Hin und Her zwischen Agenturen. Strategie, Umsetzung und Reporting – alles bei uns. Ein Ansprechpartner, ein Ziel.",
-      quote: "„RheinReach hat unseren ROAS in drei Monaten verdreifacht. Die KI-gestützte Optimierung spielt in einer ganz anderen Liga.“",
-      cta_h2: "Bereit für intelligentere Werbung?",
-      cta_p: "Finden wir gemeinsam heraus, wie KI Ihr Werbebudget maximieren kann.",
-      cta_btn: "Kostenloses Erstgespräch",
-      foot_tag: "KI-Werbung, die Ergebnisse liefert.",
-      foot_services: "Leistungen", foot_campaigns: "Kampagnen",
-      foot_company: "Unternehmen", foot_about: "Über uns", foot_cases: "Fallstudien",
-      foot_legal: "Rechtliches", foot_privacy: "Datenschutzerklärung", foot_imprint: "Impressum",
-      copy: "© 2026 RheinReach GmbH. Alle Rechte vorbehalten.",
-      country: "Deutschland"
-    },
-    tr: {
-      title: "RheinReach – Yapay Zekâ Reklamcılığı. Bir Üst Seviye.",
-      meta: "DACH bölgesindeki orta ölçekli şirketler için tam hizmet dijital reklamcılık – yapay zekâ destekli, uzmanlarca hayata geçirilir.",
-      label: "🇹🇷 TR",
-      nav_services: "Hizmetler", nav_results: "Sonuçlar", nav_about: "Hakkımızda", nav_contact: "İletişim",
-      get_started: "Hemen Başla", learn_more: "Daha Fazla Bilgi",
-      badge: "DACH Bölgesi",
-      h1a: "Yapay Zekâ Reklamcılığı.", h1b: "Bir Üst Seviye.",
-      hero_p: "RheinReach, merkezi Bonn'da bulunan ve Avrupa genelindeki şirketlerin reklam bütçelerini ölçülebilir büyümeye dönüştürmelerine yardımcı olan tam hizmet bir dijital reklam ajansıdır. Yapay zekâyı deneyimli reklam uzmanlarıyla birleştiriyoruz; böylece her kampanya, otomasyonun hızını ve hassasiyetini pazarınızı tanıyan insanların sağduyusuyla buluşturur. — Yapay zekâ destekli, uzmanlarca hayata geçirilir.",
-      what_we_do: "Neler yapıyoruz",
-      services_h2: "Her şey tek elden.",
-      services_lead: "Stratejiden analize – dijital reklamcılığınızın her aşamasını biz yönetiyoruz.",
-      s1_t: "Yapay Zekâ Stratejisi",
-      s1_p: "Hedef kitlenize hassas biçimde ulaşan, veriye dayalı reklam stratejileri. Yapay zekâ pazarları, rakipleri ve fırsatları gerçek zamanlı analiz eder.",
-      s2_t: "Kampanya Yönetimi",
-      s2_p: "Google, Meta, LinkedIn – kampanyalarınızı planlıyor, başlatıyor ve maksimum yatırım getirisi için sürekli optimize ediyoruz.",
-      s3_t: "Performans Analizi",
-      s3_p: "Şeffaf panolar, net KPI'lar ve aylık raporlar. Bütçenizin tam olarak ne sağladığını görürsünüz.",
-      stat1: "Ort. ROAS Artışı", stat2: "Mutlu Müşteri", stat3: "Yönetilen Reklam Bütçesi", stat4: "Müşteri Memnuniyeti",
-      why_eyebrow: "Neden RheinReach", why_h2: "Bilinçli olarak farklı.",
-      w1_t: "Yapay Zekâ Öncelikli Yaklaşım",
-      w1_p: "Yapay zekâyı bir moda sözcük olarak kullanmıyoruz – her kampanyanın temelidir. Otomatik teklif verme, tahmine dayalı hedef kitleler ve üretken kreatifler.",
-      w2_t: "DACH Uzmanlığı",
-      w2_p: "Alman pazarını tanıyoruz. Kültürel olarak yankı uyandıran mesajlar, GDPR uyumlu süreçler ve yerel iş ortakları ağı.",
-      w3_t: "Tek Elden Tam Hizmet",
-      w3_p: "Ajanslar arasında gidip gelme yok. Strateji, uygulama ve raporlama – hepsi bizde. Tek muhatap, tek hedef.",
-      quote: "“RheinReach üç ayda ROAS'ımızı üçe katladı. Yapay zekâ destekli optimizasyon bambaşka bir seviyede.”",
-      cta_h2: "Daha akıllı reklamcılığa hazır mısınız?",
-      cta_p: "Yapay zekânın reklam bütçenizi nasıl en üst düzeye çıkarabileceğini birlikte keşfedelim.",
-      cta_btn: "Ücretsiz İlk Görüşme",
-      foot_tag: "Sonuç getiren yapay zekâ reklamcılığı.",
-      foot_services: "Hizmetler", foot_campaigns: "Kampanyalar",
-      foot_company: "Şirket", foot_about: "Hakkımızda", foot_cases: "Vaka Çalışmaları",
-      foot_legal: "Yasal", foot_privacy: "Gizlilik Politikası", foot_imprint: "Yasal Bildirim (Impressum)",
-      copy: "© 2026 RheinReach GmbH. Tüm hakları saklıdır.",
-      country: "Almanya · Deutschland"
-    }
-  };
-
-  var btn = document.getElementById('langbtn');
-  var menu = document.getElementById('langmenu');
-  var cur = document.getElementById('langcur');
-  var metaDesc = document.querySelector('meta[name="description"]');
-
-  function setLang(code, save) {
-    var d = I18N[code];
-    if (!d) return;
-    document.documentElement.lang = code;
-    document.title = d.title;
-    if (metaDesc) metaDesc.setAttribute('content', d.meta);
-    document.querySelectorAll('[data-i18n]').forEach(function (el) {
-      var v = d[el.getAttribute('data-i18n')];
-      if (v !== undefined) el.textContent = v;
-    });
-    cur.textContent = d.label;
-    menu.querySelectorAll('button').forEach(function (b) {
-      b.setAttribute('aria-current', b.getAttribute('data-lang') === code ? 'true' : 'false');
-    });
-    if (save) { try { localStorage.setItem('rr-lang', code); } catch (e) {} }
-  }
-
-  function closeMenu() { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
-
-  btn.addEventListener('click', function (e) {
-    e.stopPropagation();
-    var open = menu.hidden;
-    menu.hidden = !open;
-    btn.setAttribute('aria-expanded', String(open));
-  });
-  menu.addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-lang]');
-    if (!b) return;
-    setLang(b.getAttribute('data-lang'), true);
-    closeMenu();
-  });
-  document.addEventListener('click', closeMenu);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
-
-  var saved = null;
-  try { saved = localStorage.getItem('rr-lang'); } catch (e) {}
-  setLang(saved && I18N[saved] ? saved : 'en', false);
-})();
-</script>
-
-</body>
-</html>
+const els=[...document.querySelectorAll('[data-en]')];els.forEach(e=>e.dataset.de=e.textContent);
+const s=document.getElementById('lang'),t=document.title;
+function set(l){els.forEach(e=>e.textContent=e.dataset[l]);document.documentElement.lang=l;s.value=l;
+document.title=l=='en'?'RheinReach | AI-powered photo, video and ad production':t;
+try{localStorage.setItem('lang',l)}catch(e){}}
+s.onchange=()=>set(s.value);
+try{if(localStorage.getItem('lang')=='en')set('en')}catch(e){}
+</script></body></html>
